@@ -13,7 +13,7 @@
 
 Có 5 issue DMS đính kèm ảnh frame. Các issue DMS còn lại ghi frame và tọa độ. Ở I-022, frame 160 của cab_1003 cho thấy mắt vẫn mở còn các điểm mí trái tụ sát. Ở I-023, frame 100 của cab_1004 cho thấy mắt nhắm trong khi nhãn ghi eye=open. Hai ca cần sửa ở hai chỗ khác nhau.
 
-Xác nhận cá nhân: Chờ thành viên rà lại phần được giao.
+Kiểm chéo hồ sơ. Cả 15 issue DMS khớp report tái tạo. Mốc frame và tọa độ trong issue list khớp bảng nguồn, 5 ảnh đính kèm đều nằm trong đoạn tương ứng. Mẫu gồm 14 cờ cần xử lý và 1 ca giữ nguyên (I-031).
 
 ## Điểm cần kiểm khi rà soát
 
