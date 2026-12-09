@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,"Day 16 commit 2fe2303 bổ sung kết quả chấm tay A03, phương pháp metadata + CLIP đạt 17/20.",Chọn một ca A03 sai do suy thời điểm từ tên video và thêm tiêu chí kiểm ánh sáng trên ảnh.
+Synthetic & domain gap,Day 17–18,3,"Day 18 đo khoảng cách synth-only 60,3 điểm AP50 giữa ảnh mô phỏng và ảnh thật.",Tách tập thật dùng để chọn cấu hình khỏi tập test cuối.
+Pipeline & active learning,Day 19,3,"Báo cáo Day 19 theo dõi mAP50 từ 0,689 ở baseline lên 0,863 ở vòng 2.",Chọn vài lỗi truck và kiểm ảnh hưởng của quy ước pickup trên tập test.
+Road elements & SVM,Day 20,2,Phần việc nhóm Day 20 ghi ba clip overlap dùng để đối chiếu gán nhãn.,Mở lại một track bỏ sót và ghi yếu tố cần thêm vào bước rà prelabel.
+Gán nhãn DMS & OMS,Day 21–22,2,"Hồ sơ Day 22 ghi phần OMS wb06–wb10 và review chéo wb15, wb17.",Kiểm lại hai ca waist/shoulder theo vị trí ảnh và một ca cổ tay bắt chéo.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"CAB-L01 đạt precision 86,7% và recall 100% phần bắt buộc.",Chạy lại lô sau khi xử lý phiếu C021 và so từng cờ OMS mức cao.
