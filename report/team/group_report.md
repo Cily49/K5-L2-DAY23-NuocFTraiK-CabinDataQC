@@ -1,31 +1,45 @@
-# Hồ sơ gói dữ liệu cabin GĐ2 · Ô 4 của lô CAB-B01
+# Hồ sơ gói dữ liệu cabin GĐ2 · Ô 4: QC lô CAB-B01
 
-Nhóm Nước F Trái K · L2 · Guideline Day21-DMS và Day22-OMS
+Nhóm Nước F Trái K · L2 · 09/12/2026
+
+Guideline Day 21 DMS, Day 22 OMS và bảng mã Day 23.
 
 ## 1. Máy quét gì
 
-| Phần | Phạm vi | Số cờ | Cờ mức cao |
-| --- | --- | ---: | ---: |
-| Hồ sơ | 354 dòng manifest, 56 phiếu, 354 dòng chia tập và 15 ô ma trận. Nối danh mục 110 người để lấy phụ kiện. | 27 | 27 |
-| DMS | 8 clip, 2.880 frame, 11 sự kiện và 143.695 dòng điểm mặt. | 22 | 22 |
-| OMS | 40 ảnh, 264 annotation COCO và 1.632 dòng pose. | 11 | 11 |
-| Tổng | 7 TODO bắt buộc và các checker cơ bản. | 60 | 60 |
+| Phần | Số mục quét | Số cờ | Cờ mức cao |
+|---|---|---:|---:|
+| Hồ sơ | 354 dòng manifest và chia tập, 110 người, 56 phiếu, 15 ô phủ | 29 | 26 |
+| DMS | 8 clip, 2.880 frame, 11 sự kiện, 143.695 dòng landmark | 27 | 9 |
+| OMS | 40 ảnh, 264 annotation COCO, 1.632 dòng pose | 22 | 12 |
+| **Tổng** | | **78** | **47** |
 
-## 2. Người xem gì
+Hồ sơ kiểm tên, tọa độ, biển số, phiếu đồng ý, giao nhau theo người giữa train và test, synthetic ở test và độ phủ ánh sáng × phụ kiện. DMS kiểm biên, độ dài, chồng lấn và đối chiếu hai chiều giữa event và nhãn frame, cấu trúc landmark và EAR từng mắt theo clip. OMS kiểm box theo ghế, thuộc tính, mask dây và pose, dùng vùng ghế của CAB-B01. Các quy tắc nâng cao thêm kiểm MAR, số sự kiện theo kịch bản, ghế theo hông, ghế trẻ em và vị trí landmark.
 
-- Đối chiếu 20 cờ với ảnh hoặc bảng nguồn, gồm 11/11 cờ OMS mức cao, 5 cờ DMS và 4 cờ hồ sơ. Mỗi cờ DMS dùng một frame đại diện và bảng liên quan trong đoạn. Cờ hồ sơ dùng khóa dòng và tên cột.
-- Trong mẫu có cờ, 20 cờ chỉ ra vấn đề cần xử lý, 0 ca hợp lệ. Tỷ lệ xác nhận trong mẫu là 20/20. Mẫu ưu tiên OMS mức cao nên tỷ lệ này chỉ mô tả các cờ đã kiểm.
-- Kiểm ngoài cờ hai ảnh OMS 1 và 2. Ảnh 1 có thành phần dây chéo và dây ngang ở hai ghế trước. Ảnh 2 có người ở S1, trẻ ở S5 với `can_review=true` và đồ vật ở S4. Chưa thấy lỗi trong các vùng đã đối chiếu trên hai ảnh. Kết quả quan sát là 0/2, cỡ mẫu quá nhỏ để ước lượng lỗi lọt của cả lô.
+| Phiên bản trên CAB-L01 | Số cờ | Precision bắt buộc | Recall bắt buộc |
+|---|---:|---:|---:|
+| Starter | 30 | 26,7% | 30,8% (8/26) |
+| Starter + đối chiếu sự kiện và EAR | 37 | 31,4% | 42,3% (11/26) |
+| Bản nộp | 52 | 86,7% | 100% (26/26) |
 
-## 3. Rủi ro đã biết
+Bản nộp đạt 40/40 điểm script bắt buộc trên lô luyện. Lô CAB-B01 dùng danh sách cờ và đối chiếu mẫu dưới đây.
 
-- Kiểm tọa độ cổ tay chỉ phát hiện giao ở điểm pose. Phần bàn tay có thể bị mặt nạ phủ dù cổ tay nằm ngoài. Các lỗi box lỏng và đối tượng thiếu hẳn cũng cần xem ảnh gốc.
-- EAR thấp có thể đến từ điểm mí đặt sai như I-001 hoặc nhãn mắt sai như I-002. Cần xem ảnh trước khi chọn chỗ sửa.
-- Cờ thiếu mặt nạ dây chéo có nhiều nguyên nhân. I-013 thiếu polygon dù dây thấy được, I-015 cần kiểm lại trạng thái dây vì ngực bị che, còn I-016 lệch mã ghế giữa person và dây.
-- Checker danh tính cơ bản dựa trên từ khóa, nên ghi chú có chữ GPS cũng có thể bị cờ khi thiếu tọa độ. Trên CAB-L01, hiện tượng này tạo một cờ nhầm.
+## 2. Bằng chứng đã đối chiếu
+
+- [Issue list](../../ket-qua/issue_list.csv) ghi 42 cờ gồm 16 OMS (đủ 12/12 mức cao), 15 DMS và 11 hồ sơ. Kết quả gồm 39 cờ có lỗi cần xử lý và 3 ca giữ nguyên, tương đương 39/42 = 92,9% trên mẫu đã kiểm. Có 17 issue đính kèm ảnh, các ca còn lại ghi khung tọa độ, frame hoặc khóa bảng nguồn. Các cờ trùng nguyên nhân vẫn có thể dẫn đến cùng một lần sửa, như I-019 và I-020.
+- OMS đối chiếu ảnh gốc với overlay box, mask, pose và sơ đồ ghế. Ảnh 19 tại I-005 có hai mask dây ngang trùng 91,6% diện tích mask nhỏ hơn. Ở I-006, cổ tay nhìn thấy che dây nhưng polygon tô xuyên qua tay. Ở I-012, vị trí hông nằm trong S3 và dây S3 đã có, nên cần sửa mã ghế của người. Ở I-015 và I-016, ghế trẻ em trống là hợp lệ.
+- DMS mở frame giữa đoạn bằng `xem.py` rồi đối chiếu dữ liệu và biên sự kiện trong CSV. I-022 và I-023 cho thấy cùng một cờ EAR có thể dẫn đến hai hành động. cab_1003 frame 160 có lóa kính và EAR thấp một bên, ưu tiên sửa landmark. cab_1004 frame 100 cho thấy cả hai mắt nhắm, cần sửa nhãn eye và rà event. I-031 ghi ca ngẩng đầu hợp lệ.
+- Hồ sơ nối khóa giữa manifest, phiếu và bảng chia tập. Ví dụ I-033 tìm thấy C021 đã bị rút dù mã phiếu còn được tham chiếu. I-038 xác nhận một ảnh synthetic nằm ở test.
+- Kiểm ngoài cờ 4 ảnh OMS (1, 2, 6, 40) và 3 frame ngoài các đoạn được báo (cab_1001 f10, cab_1003 f20, cab_1008 f45). Số lỗi phát hiện trực tiếp trong mẫu là 0/7. Ảnh 40 có person child bật `can_review`, đúng hàng chờ. Frame đeo kính f20 có mắt mở và landmark hợp lý. Mẫu nhỏ, chọn theo dạng ca, nên chỉ dùng 0/7 làm số quan sát.
+
+## 3. Rủi ro còn lại
+
+- Box có thể quá rộng, sai biên hoặc thiếu hẳn đối tượng mà không vi phạm cấu trúc. Kiểm tay theo từng ghế và kiểm lại các đoạn sát biên sự kiện.
+- Cờ thiếu mặt nạ có thể do sai seat hoặc belt ở vùng che. Xem ảnh và hông trước khi sửa, như I-011 và I-012.
+- Cờ ghế trẻ em trống cần nhìn ảnh để phân biệt ghế trống hợp lệ với thiếu nhãn trẻ (I-014 đến I-016). MAR cao và đổi thứ tự dọc cũng có thể do khẩu hình hay góc máy. Ưu tiên xem frame gốc và các frame lân cận.
+- Số clip theo ma trận là số đếm trước khi cách ly mục chưa có quyền sử dụng. Cần đếm lại độ phủ sau khi làm sạch hồ sơ.
 
 ## 4. Quyết định lô
 
-**Hold.** Có clip thật thiếu phiếu (I-009) và clip gắn phiếu đã rút (I-010). Dữ liệu synthetic trong test (I-011) và sai nhãn ở DMS/OMS (I-002, I-013, I-014) cũng cần xử lý trước khi dùng lô.
+**Hold.** Cách ly các mục của P021 đã rút đồng ý và các mục thiếu, sai hoặc chưa đủ phiếu (I-032 đến I-036). Gỡ thông tin định danh khỏi phần xuất giao khách (I-040 đến I-042).
 
-Cách ly các clip liên quan đến phiếu thiếu hoặc đã rút và rà các cờ hồ sơ còn lại. Đưa synthetic ra khỏi test, kiểm phân tập theo người và xử lý các ô phủ thiếu như I-012. Sau đó sửa nhãn theo issue list trên bản làm việc, chạy lại QC và kiểm chéo các cờ mức cao trước khi đổi quyết định lô.
+Trước khi phát hành, team model phải chia lại theo người, đưa synthetic khỏi test (I-037, I-038) và đếm lại độ phủ (I-039). QA sửa các lỗi sự kiện, mask, thuộc tính và pose theo issue list, sau đó chạy lại checker và kiểm khép từng cờ mức cao.

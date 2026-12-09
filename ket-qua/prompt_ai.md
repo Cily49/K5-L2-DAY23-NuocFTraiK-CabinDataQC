@@ -1,27 +1,67 @@
-# Quy tắc QC nhờ AI · Phiếu đồng ý
+# Day 23 · Kiểm phiếu đồng ý với trợ lý AI
 
 ## Prompt
 
-1. **Dữ liệu vào.** Dùng `hoso/manifest.csv` với các cột `file, person_id, source, consent_id` và `hoso/phieu_dong_y.csv` với khóa `consent_id`, cột `person_id`, sáu cột tick và hai cột `nguoi_tick, trang_thai`. Giá trị ô đã tick là chuỗi `1`. Đầu vào hàm là dữ liệu đã nạp bởi `nap_lo`.
-2. **Quy tắc.** Chỉ kiểm `source=real`. Báo thiếu mã, mã không tồn tại hoặc phiếu sai người. Phiếu đúng người phải tick đủ `muc_dich, du_lieu, thoi_han, rut_lai, lien_he, don_vi`, do `nguoi_tham_gia` tự tick và có trạng thái khác `da_rut`.
-3. **Kết quả ra.** Gọi `flag` với phần `hoso`, đối tượng là tên file, vị trí `consent_id`, mức `cao`, bài `Ô 2`. Dùng các mã `thieu_phieu`, `phieu_khong_ton_tai`, `phieu_sai_nguoi`, `phieu_khong_hop_le`. Ghi mã phiếu và lý do cụ thể để người kiểm lần theo bảng.
-4. **Ràng buộc.** Dùng thư viện chuẩn Python và hàm sẵn có trong repo. Giữ từng kiểm tra ngắn, chỉ dùng mã người và mã phiếu giả lập trong ví dụ. Chạy riêng từng ca trên hàm thực tế và đối chiếu mã cờ.
+1. **Dữ liệu vào**. Nhận `L["manifest"]` từ `hoso/manifest.csv` gồm `file`, `source`, `person_id`, `consent_id`. Tra `L["phieu"]` theo `consent_id` trong `hoso/phieu_dong_y.csv`. Sáu cột tick dùng chuỗi `"1"` khi đã đánh dấu.
+2. **Quy tắc guideline**. Chỉ kiểm đồng ý khi `source=real`. Mã phiếu phải tồn tại và `person_id` phải khớp manifest. Phiếu phải đủ sáu tick `muc_dich`, `du_lieu`, `thoi_han`, `rut_lai`, `lien_he`, `don_vi`. Người tick phải là `nguoi_tham_gia` và trạng thái phải còn hiệu lực.
+3. **Kết quả ra**. Viết hàm `todo1_hoso_phieu(L)` gọi `flag()` tối đa một lần cho mỗi mục cần kiểm. Báo `hoso`, tên file, `consent_id`, mã quy tắc tương ứng, mức `cao`, bài `Ô 2` và nguyên nhân. Dùng `thieu_phieu`, `phieu_khong_ton_tai`, `phieu_sai_nguoi`, `phieu_khong_hop_le` theo bảng mã.
+4. **Ràng buộc**. Dùng thư viện chuẩn và API sẵn có. Chỉ dùng schema và dòng giả danh để thử. Bỏ lời gọi checker thiếu phiếu cũ khi tích hợp. Giữ nguyên dữ liệu nguồn. Thử đủ năm ca sai và năm ca đúng.
 
 ## Kết quả thử
 
-Phiếu hợp lệ trong bộ thử có đủ sáu mục tick, `nguoi_tick=nguoi_tham_gia` và `trang_thai=hieu_luc`. Mỗi ca gọi trực tiếp `todo1_hoso_phieu` với một dòng manifest giả lập.
+| Ca sai cố ý | Kỳ vọng | Thực tế |
+|---|---|---|
+| S01 · real, thiếu mã | `thieu_phieu` | 1 cờ đúng mã |
+| S02 · real, mã ngoài bảng | `phieu_khong_ton_tai` | 1 cờ đúng mã |
+| S03 · real, mã của người khác | `phieu_sai_nguoi` | 1 cờ đúng mã |
+| S04 · real, phiếu bị rút | `phieu_khong_hop_le` | 1 cờ đúng mã |
+| S05 · real, thiếu tick `lien_he` và nhân viên tick hộ | `phieu_khong_hop_le`, nêu đủ hai lý do | 1 cờ đúng mã, đủ hai lý do |
 
-| Ca | Đầu vào | Mã cờ quan sát |
-| --- | --- | --- |
-| Sai 1 | Clip real, mã phiếu trống | `thieu_phieu` |
-| Sai 2 | Clip real, mã C99 không có trong bảng | `phieu_khong_ton_tai` |
-| Sai 3 | Clip của P02 dùng phiếu C01 của P01 | `phieu_sai_nguoi` |
-| Sai 4 | Phiếu C01 đúng người, `lien_he=0` | `phieu_khong_hop_le` |
-| Sai 5 | Phiếu C01 đủ mục tick nhưng `trang_thai=da_rut` | `phieu_khong_hop_le` |
-| Đúng 1 | Clip real của P01 có phiếu C01 hợp lệ | 0 |
-| Đúng 2 | Clip real của P01 có phiếu C02 hợp lệ | 0 |
-| Đúng 3 | Synthetic không có person_id hay consent_id | 0 |
-| Đúng 4 | Synthetic có mã người giả S01, không có consent_id | 0 |
-| Đúng 5 | Synthetic có mã C99 không tồn tại trong bảng phiếu | 0 |
+| Ca đúng | Kỳ vọng | Thực tế |
+|---|---|---|
+| D01 · real, tự tick đủ và có hiệu lực | 0 cờ | 0 cờ |
+| D02 · real, clip thứ hai của cùng người dùng phiếu còn hiệu lực | 0 cờ | 0 cờ |
+| D03 · real, người khác dùng đúng phiếu của mình | 0 cờ | 0 cờ |
+| D04 · synth, mã trống | 0 cờ | 0 cờ |
+| D05 · synth, tham chiếu mã cũ không tồn tại | 0 cờ từ quy tắc đồng ý | 0 cờ |
 
-Bộ sai sinh đúng 5 cờ. Bộ hợp lệ sinh 0 cờ. Khi tích hợp, bỏ checker thiếu phiếu cũ khỏi luồng chạy, dùng `consent_id` làm vị trí báo cáo và gộp lý do phiếu không hợp lệ vào một cờ cho từng file.
+Khi tích hợp, phần kiểm phiếu bỏ qua synthetic trước khi tra mã. Nếu phiếu có nhiều điều kiện sai, nội dung một cờ liệt kê đủ lý do. Ngày rút phiếu và người mà phiếu thuộc về phải đối chiếu với bảng nguồn trước khi xử lý.
+
+### Lệnh tái lập
+
+```sh
+PYTHONPATH=src python - <<'PY'
+import kiem_cabin as qc
+
+muc = ("muc_dich", "du_lieu", "thoi_han", "rut_lai", "lien_he", "don_vi")
+hop_le = dict.fromkeys(muc, "1")
+hop_le.update(person_id="P1", nguoi_tick="nguoi_tham_gia", trang_thai="hieu_luc")
+phieu = {
+    "C1": hop_le,
+    "C2": dict(hop_le, person_id="P2"),
+    "C3": dict(hop_le, trang_thai="da_rut"),
+    "C4": dict(hop_le, lien_he="0", nguoi_tick="nhan_vien"),
+}
+ca = [
+    ("S01", "real", "P1", "", "thieu_phieu"),
+    ("S02", "real", "P1", "C0", "phieu_khong_ton_tai"),
+    ("S03", "real", "P1", "C2", "phieu_sai_nguoi"),
+    ("S04", "real", "P1", "C3", "phieu_khong_hop_le"),
+    ("S05", "real", "P1", "C4", "phieu_khong_hop_le"),
+    ("D01", "real", "P1", "C1", None),
+    ("D02", "real", "P1", "C1", None),
+    ("D03", "real", "P2", "C2", None),
+    ("D04", "synth", "SYN1", "", None),
+    ("D05", "synth", "SYN2", "C0", None),
+]
+for ten, source, nguoi, ma, ky_vong in ca:
+    qc.FLAGS.clear()
+    dong = dict(file=ten, source=source, person_id=nguoi, consent_id=ma)
+    qc.todo1_hoso_phieu({"manifest": [dong], "phieu": phieu})
+    assert [f["quy_tac"] for f in qc.FLAGS] == ([ky_vong] if ky_vong else [])
+    if ten == "S05":
+        chi_tiet = qc.FLAGS[0]["chi_tiet"]
+        assert "lien_he" in chi_tiet and "nguoi_tick" in chi_tiet
+    print(ten, len(qc.FLAGS), ky_vong or "hợp lệ")
+PY
+```

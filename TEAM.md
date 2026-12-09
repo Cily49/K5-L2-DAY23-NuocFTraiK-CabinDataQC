@@ -1,8 +1,8 @@
 # Nhóm Day 23 · Cabin Data QC
 
-- Tên nhóm: Nước F Trái K
-- Level/lớp: L2
-- URL fork: https://github.com/Cily49/K5-L2-DAY23-NuocFTraiK-CabinDataQC
+- Tên nhóm Nước F Trái K
+- Level L2
+- [Fork của nhóm](https://github.com/Cily49/K5-L2-DAY23-NuocFTraiK-CabinDataQC)
 
 | MSSV | Họ và tên | Phần việc được giao | Người kiểm chéo |
 | --- | --- | --- | --- |
@@ -13,9 +13,9 @@
 
 | Việc | Người phụ trách | Bằng chứng cần rà |
 | --- | --- | --- |
-| Setup, tích hợp script và kiểm hồ sơ | Lê Tiến Bình | [Script](src/kiem_cabin.py), [report CAB-B01](ket-qua/report_CAB-B01.csv), I-009 đến I-012 |
-| Đối chiếu cờ DMS | Trần Thu Huyền | I-001 đến I-005 và ảnh DMS |
-| Đối chiếu cờ OMS | Ninh Hải Nam | I-006 đến I-008, I-013 đến I-020 và ảnh OMS |
+| Setup, tích hợp script và kiểm hồ sơ | Lê Tiến Bình | [Script](src/kiem_cabin.py), [report CAB-B01](ket-qua/report_CAB-B01.csv), I-032 đến I-042 |
+| Đối chiếu cờ DMS | Trần Thu Huyền | I-017 đến I-031 và ảnh DMS |
+| Đối chiếu cờ OMS | Ninh Hải Nam | I-001 đến I-016 và ảnh OMS |
 | Tổng hợp Ô 4, quyết định lô và soát bài nộp | Chu Tuấn Ngọc | [Ô 4](report/team/group_report.md), [hướng dẫn nộp](SUBMISSION.md) |
 
 Mã issue tra trong [issue list](ket-qua/issue_list.csv).
