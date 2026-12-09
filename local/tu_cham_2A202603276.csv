@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,1,"Repo hiện tại chưa có minh chứng cá nhân về bài thu thập dữ liệu Day 16.","Trước Day24, chọn một yêu cầu dữ liệu và ghi ba tiêu chí chọn nguồn phù hợp."
+Synthetic & domain gap,Day 17–18,1,"Repo hiện tại chưa có minh chứng cá nhân về bài synthetic và domain gap Day 17–18.","Trước Day24, so sánh mẫu thật và synthetic theo ánh sáng, góc nhìn và bối cảnh; ghi lại các domain gap."
+Pipeline & active learning,Day 19,1,"Repo hiện tại chưa có minh chứng cá nhân về pipeline hoặc active learning Day 19.","Trước Day24, phác pipeline dữ liệu và chọn một batch cần gán nhãn dựa trên độ không chắc chắn."
+Road elements & SVM,Day 20,1,"Repo hiện tại chưa có minh chứng cá nhân về bài road elements và SVM Day 20.","Trước Day24, xem lại một kết quả SVM, ghi precision/recall và kiểm tra một lỗi dự đoán."
+Gán nhãn DMS & OMS,Day 21–22,2,"Đối chiếu ảnh, annotation, mask, pose và vị trí ghế cho 12 cờ OMS mức cao I-001–I-012.","Trước Day24, tự rà một ca mask hoặc pose từ ảnh gốc và ghi căn cứ guideline."
+"Cabin: thu, đồng ý, script QC",Day 23,2,"Rà I-001–I-012 trên CAB-B01, xác nhận các cờ OMS và ghi kết quả vào báo cáo cá nhân.","Trước Day24, rà lại một mục hồ sơ đồng ý và đối chiếu kết quả checker với dữ liệu nguồn."
