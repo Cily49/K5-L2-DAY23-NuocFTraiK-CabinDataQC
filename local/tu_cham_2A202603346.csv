@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,1,Hồ sơ Day 16 có công cụ tìm ca hiếm và mẫu manifest; chưa có dòng dữ liệu trong data_manifest.csv để xác nhận nguồn và quyền sử dụng.,"Điền một dòng manifest cho mẫu đã chọn, kèm nguồn, phiên bản và quyền sử dụng."
+Synthetic & domain gap,Day 17–18,3,"Report Day 17 phân tích lỗi cảnh CARLA; REPORT.md Day 18 đối chiếu AP50 của real_only và synth_only, ghi domain gap 68,2 điểm AP50.",Chọn một lỗi từ hai báo cáo và đề xuất điều chỉnh dữ liệu synthetic để kiểm lại trên ảnh thật.
+Pipeline & active learning,Day 19,3,"REPORT.md Day 19 mô tả baseline và ba vòng active learning, ghi mAP50 vòng 1 là 0,790 so với baseline 0,853.",Rà nhóm truck và đề xuất cách chọn thêm ảnh để kiểm nguyên nhân AP50 giảm.
+Road elements & SVM,Day 20,2,Bản CVAT v1 có các clip mang tên Bình; báo cáo nhóm ghi 10 track pre-label đã rà và 2 track bỏ sót được bổ sung.,Chọn một track bị bỏ sót hoặc gán nhầm và ghi cách kiểm theo guideline Road Elements.
+Gán nhãn DMS & OMS,Day 21–22,2,"Báo cáo cá nhân Day 22 ghi 8 box OMS trên 5 ảnh, bộ XML before/after và kết quả checker 0 ERROR, 2 REVIEW.",Rà ảnh wb05 và ghi cách xử lý các mốc đầu bị tay cầm ghế trẻ che.
+"Cabin: thu, đồng ý, script QC",Day 23,2,Hồ sơ nhóm Day 23 có script QC và report tái tạo 60 cờ CAB-B01; báo cáo cá nhân giao phần kiểm script và hồ sơ cho Bình.,Tự chạy lại QC trên CAB-B01 và kiểm chéo I-010 theo manifest và bảng phiếu đồng ý.
