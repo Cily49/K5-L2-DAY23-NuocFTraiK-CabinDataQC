@@ -1,0 +1,61 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,Nguyen_Van_An_ngap.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2252.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+dms,cab_1002,120-269,end_nho_hon_start,cao,DMS,dòng 4: end < start
+dms,cab_1005,141-146,su_kien_qua_ngan,cao,DMS,dòng 8: eyes_closed 6 frame
+oms,3,ann=15;18,trung_ghe,cao,Bài 1,"ghế S5: ['adult', 'adult']"
+oms,9,ann=51,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,12,ann=85,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2033.mp4,consent_id,thieu_phieu,cao,Ô 2,Clip real chưa có mã phiếu đồng ý
+hoso,cab_2042.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C021: trang_thai=da_rut
+hoso,cab_2051.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C021: trang_thai=da_rut
+hoso,cab_2082.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C045: nguoi_tick='nhan_vien'
+hoso,cab_2094.mp4,consent_id,phieu_sai_nguoi,cao,Ô 2,"Phiếu C001 thuộc P001, clip thuộc P002"
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C045: nguoi_tick='nhan_vien'
+hoso,cab_2184.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C021: trang_thai=da_rut
+hoso,cab_2214.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C026: rut_lai chưa tick
+hoso,cab_2220.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C021: trang_thai=da_rut
+hoso,cab_2230.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C026: rut_lai chưa tick
+hoso,cab_2242.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C045: nguoi_tick='nhan_vien'
+hoso,cab_2251.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C026: rut_lai chưa tick
+hoso,cab_2255.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C045: nguoi_tick='nhan_vien'
+hoso,cab_2260.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C026: rut_lai chưa tick
+hoso,cab_2275.mp4,consent_id,thieu_phieu,cao,Ô 2,Clip real chưa có mã phiếu đồng ý
+hoso,cab_2279.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C021: trang_thai=da_rut
+hoso,cab_2290.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,Phiếu C026: rut_lai chưa tick
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,Dữ liệu synthetic nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,Dữ liệu synthetic nằm trong tập test
+hoso,syn_0003.png,split,synth_trong_test,cao,Ô 3,Dữ liệu synthetic nằm trong tập test
+hoso,P002,split,ro_ri_nguoi,cao,Ô 3,"train: cab_2074.mp4 | test: cab_2094.mp4, cab_2177.mp4, cab_2239.mp4, cab_2259.mp4, cab_2280.mp4"
+hoso,ma_tran,khau_trang|dem_ir,o_thieu,cao,Ô 1,"7 clip thật, mục tiêu 10, thiếu 3"
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,cao,Ô 1,"0 clip thật, mục tiêu 10, thiếu 10"
+hoso,ma_tran,khau_trang|ham,o_thieu,cao,Ô 1,"8 clip thật, mục tiêu 10, thiếu 2"
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,"dòng 3: yawn, 3/63 frame có mouth=yawn"
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,"63 frame mouth=yawn, thiếu sự kiện yawn phủ ít nhất một nửa"
+dms,cab_1002,120-269,frame_thieu_su_kien,cao,DMS,"150 frame gaze=phone, thiếu sự kiện phone phủ ít nhất một nửa"
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"48 frame eye=closed, thiếu sự kiện eyes_closed phủ ít nhất một nửa"
+dms,cab_1004,300,gia_tri_khong_hop_le,cao,DMS,gaze=''
+dms,cab_1004,301,gia_tri_khong_hop_le,cao,DMS,gaze=''
+dms,cab_1004,302,gia_tri_khong_hop_le,cao,DMS,gaze=''
+dms,cab_1004,303,gia_tri_khong_hop_le,cao,DMS,gaze=''
+dms,cab_1004,304,gia_tri_khong_hop_le,cao,DMS,gaze=''
+dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,"dòng 6: eyes_closed, có frame eye=open"
+dms,cab_1005,141-146,su_kien_vs_frame,cao,DMS,"dòng 8: eyes_closed, có frame eye=open"
+dms,cab_1007,156-185,chong_lan,cao,DMS,eyes_closed: dòng 9 chồng dòng 10
+dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,"dòng 10: eyes_closed, có frame eye=open"
+dms,cab_1003,154-171,ear_vs_nhan,cao,DMS × Bài 3,mattrai: eye=open nhưng EAR < 0.0945 (45% trung vị 0.2099 của clip)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,mattrai: eye=open nhưng EAR < 0.1339 (45% trung vị 0.2975 của clip)
+dms,cab_1004,92-109,ear_vs_nhan,cao,DMS × Bài 3,matphai: eye=open nhưng EAR < 0.1363 (45% trung vị 0.3029 của clip)
+dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,"Nhóm F1: mattrai/matphai, longmaytrai/longmayphai"
+dms,cab_1005,200-209,trung_point_id,cao,Bài 3,Nhóm F1: 20
+dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,Nhóm F1: longmayphai
+dms,cab_1006,220-230,occ_va_out,cao,Bài 3,Nhóm F1: 27
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,Ghế S2: belt=fastened nhưng thiếu dây chéo
+oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,Ghế S1: dây chéo phủ cổ tay điểm 10
+oms,33,ann=219,thieu_mat_na,cao,Bài 2,Ghế S5: belt=fastened nhưng thiếu dây chéo
+oms,38,ann=246,thieu_mat_na,cao,Bài 2,Ghế S4: belt=fastened nhưng thiếu dây chéo
+oms,23,ann=160,pose_dao_lr,cao,Bài 4,"Cặp trái/phải theo ảnh bị đảo: 7/6, 13/12"
+oms,26,ann=180,pose_occ_out,cao,Bài 4,Điểm vừa Occluded vừa Outside: 14
+oms,28,ann=194,pose_thieu_scope,cao,Bài 4,"Còn mốc đầu, chỉ 5 điểm Visible và thiếu UNCERTAIN_SCOPE"
+oms,31,ann=206,thieu_pose,cao,Bài 4,Person thiếu skeleton
